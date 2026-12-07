@@ -1,0 +1,19 @@
+list: user.arc_label_expression_control
+-
+expression: a=expressionBuilderControlRoot
+insert fields with coded value: a=Expression_UseCodedValue_CheckBox
+remove extra spaces: a=Expression_RemoveExtraWhiteSpace_CheckBox
+remove extra line breaks: a=Expression_RemoveExtraLineBreaks_CheckBox
+learn more about label expressions: a=Expression_helpLink
+language: a=LanguageDropDown_ComboBox
+fields: a=SelectedFieldListBox
+functions: a=ExpressionFunctionsListBox
+unique values: a=UniqueValuesComboBox
+arcade editor: a=arcadeEditor
+verify: a=_verifyClauseButton
+line up: a=LineUp
+page up: a=PageUp
+vertical thumb: a=VerticalThumb
+page down: a=PageDown
+line down: a=LineDown
+editor: n=Editor content

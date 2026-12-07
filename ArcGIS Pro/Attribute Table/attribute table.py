@@ -6,7 +6,9 @@ mod = Module()
 def get_table_tab():
     """returns the element with esri_editing_table.*"""
     prop_list=[("automation_id","esri_editing_table.*")]
-    el=actions.user.safe_focused_element()
+    el=actions.user.wait_for_matching_ancestor(prop_list)
+    if not el:
+        el=actions.user.safe_focused_element()
     if el:
         if actions.user.element_match(el,prop_list):
             return el
@@ -85,6 +87,7 @@ class Actions:
             el=actions.user.find_el_by_prop_seq(prop_seq,container,verbose=True)
             print(f'el: {el}')
             if el:
+                actions.sleep(1)
                 actions.user.act_on_element(el,'select')
                 
     def arc_layer_attribute_table(layer_name: str, ordinal: int = 1):
@@ -96,4 +99,4 @@ class Actions:
             actions.user.arc_focus_table()
     
 
-ctx = Context()
+ctx = Context

@@ -1,4 +1,4 @@
-from talon import Module, Context, actions
+from talon import Module, Context, actions, axquery
 
 mod=Module()
 
@@ -8,15 +8,7 @@ ctx=Context()
 
 def project_list():
     """Returns list element whose children represent individual projects"""
-    root = actions.user.window_root()
-    prop_seq = [
-        [("class_name","StartPage")],
-        [("class_name","ScrollViewer")],
-        [("class_name","StartPageHomeContent")],
-        [("class_name","RecentProjectsListControl")],
-        [("class_name","ListBox")],
-    ]
-    el = actions.user.find_el_by_prop_seq(prop_seq,root,verbose = True)
+    el=axquery.query(f"[automation_id='RecenProjectsListControl_ProjectsListBox']")
     return el
     
 def act_on_project(prj_el, action):
@@ -44,8 +36,6 @@ class Actions:
     def arc_act_on_project(prj_key: str, action: str = "select", ordinal: int = 1):
         """selects or opens the given project"""
         prj_list=prj_dict[prj_key]
-        print(f'prj_list: {prj_list}')
-        print(f'len(prj_list): {len(prj_list)}')
         if prj_list and len(prj_list) >= ordinal:
             act_on_project(prj_list[ordinal - 1], action)
             
@@ -57,3 +47,12 @@ class Actions:
         if children and len(children) >= id:
             el=children[id - 1]
             act_on_project(el, action)
+
+    def arc_act_on_project_control(prj_type: str, action: str = 'select'):
+        """Performs actions on map, catalog, global or local scene"""
+        container=axquery.query(f"[automation_id='systemProjectTemplatesList']")
+        if container:
+            button=actions.user.matching_child(container,[("name",prj_type)])
+            actions.user.act_on_element(button,action)
+
+

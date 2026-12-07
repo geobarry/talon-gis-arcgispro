@@ -45,22 +45,21 @@ def definition_query_query_control():
         el = actions.user.find_el_by_prop_seq(prop_seq,selection)
         return el
 def label_class_query_control():
-    root = actions.user.window_root()
-    prop_seq = [
-        [("class_name","FrameworkDockSite")],
-        [("class_name","DockHost")],
-        [("class_name","SplitContainer")],
-        [("class_name","SplitContainer")],
-        [("class_name","ToolWindowContainer")],
-        [("automation_id","esri_mapping_labelClassDockPaneTab")],
-        [("automation_id","esri_mapping_labelClassDockPane")],
-        [("class_name","LabelClassDockPane")],
-        [("class_name","TabControl")],
-        [("automation_id","LabelClassPageTabControl")],
-        [("automation_id","queryBuilderControlRoot")],
-    ]
-    el = actions.user.find_el_by_prop_seq(prop_seq,root,verbose = False)
-    return el
+    el=actions.user.safe_focused_element()
+    prop_list=[("automation_id","esri_mapping_labelClassDockPane")]    
+    panel=actions.user.matching_ancestor(el,prop_list)
+    if panel:
+        prop_seq = [
+            [("class_name","LabelClassDockPane")],
+            [("class_name","TabControl")],
+            [("automation_id","LabelClassPageTabControl")],
+            [("automation_id","queryBuilderControlRoot")],
+        ]        
+        el=actions.user.find_el_by_prop_seq(prop_seq,panel)
+
+        el = actions.user.find_el_by_prop_seq(prop_seq,root,verbose = True)
+        print(f'LABEL CLASS QUERY CONTROL el: {el}')
+        return el
 
 clause_prop_list = [("control_type","ListItem"),("name","Clause")]
 comp_id_dict={
