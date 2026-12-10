@@ -111,7 +111,7 @@ class Actions:
         	# [("class_name","SplitContainer")],
         	[("class_name","ToolWindowContainer")],
         	[("class_name","DockingWindowContainerTabItem"),("automation_id","esri_mapping_symbologyDockPaneTab")],
-        	[("class_name","ProToolWindow"),("automation_id","esri_mapping_symbologyDockPane")],
+        	[("automation_id","esri_mapping_symbologyDockPane")],
         	[("class_name","SymbologyDockPane")],
 #        	[("class_name","ScrollViewer")],
         ]
