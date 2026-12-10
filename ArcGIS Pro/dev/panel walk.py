@@ -4,3 +4,6 @@ mod=Module()
 
 @mod.action_class
 class Actions:
+    def dummy():
+        """doesn't do anything"""
+        pass
